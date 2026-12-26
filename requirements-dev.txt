@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 RS-Key contributors
+build==1.6.1
+mypy==2.5.0
+pytest==9.2.0
+ruff==0.17.8
+setuptools==84.2.1
+wheel==0.48.0
