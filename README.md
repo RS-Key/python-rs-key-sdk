@@ -5,7 +5,7 @@
 
 Start a disposable virtual security key, wait for a request or read a recording from
 your own tests. The SDK controls the local `rsk-emu` process. Install the
-[RS-Key Emulator](https://github.com/TheMaxMur/RS-Key/blob/develop/docs/emulator/overview.md)
+[RS-Key Emulator](https://docs.rskey.dev/emulator/overview.html)
 separately and put it on PATH. Use a build with Control API v1 and the `start`,
 `status` and `step` commands. The socket-only emulator in firmware tag v0.5.0
 predates these commands.
@@ -63,7 +63,7 @@ Run [the isolated example](examples/first_key.py) with
 For a browser test, install the host USB/IP client and omit the export-only option.
 Choose a disposable account. When a key is already running, use
 `Emulator.attach(name="alice")`. Closing that handle leaves its owner's key running.
-See the [integration guide](https://github.com/TheMaxMur/RS-Key/blob/develop/docs/emulator/sdk/python.md)
+See the [integration guide](https://docs.rskey.dev/emulator/sdk/python.html)
 for the complete sign-in and refusal paths.
 
 | Symptom | Check |
@@ -80,3 +80,18 @@ Keep recordings, snapshots and credentials private. Read the
 
 [Contributing](CONTRIBUTING.md) · [Control fixtures](contracts/README.md) ·
 [Changes](CHANGELOG.md) · [AGPL-3.0-only](LICENSE)
+
+## Verify a release
+
+Download the package, `SHA256SUMS` and `provenance.intoto.jsonl` from
+[the same release](https://github.com/RS-Key/python-rs-key-sdk/releases).
+With the GitHub CLI installed, verify the package before installing it.
+
+```sh
+gh attestation verify rs_key_sdk-0.1.0-py3-none-any.whl --repo RS-Key/python-rs-key-sdk \
+  --signer-workflow RS-Key/python-rs-key-sdk/.github/workflows/release-build.yml \
+  --source-ref refs/tags/v0.1.0 --deny-self-hosted-runners \
+  --bundle provenance.intoto.jsonl
+```
+
+For a different version, change both the filename and tag.
