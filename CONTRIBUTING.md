@@ -42,3 +42,20 @@ Change the package version in `pyproject.toml` using PEP 440. Record observable 
 imports and new required status fields. Document migration steps and test old
 call sites before changing these contracts. Keep refactors separate from behavior
 changes. A pull request should describe the failing case, results and limitations.
+
+## Pre-commit checks
+
+Install [Betterleaks 2.0.3](https://github.com/betterleaks/betterleaks/releases/tag/v2.0.3)
+on your PATH and enable the [hook](.githooks/pre-commit) once per clone.
+
+```sh
+git config --local core.hooksPath .githooks
+git hook run pre-commit
+```
+
+The hook scans the staged snapshot for secrets, redacts findings and
+checks the diff for whitespace errors. Unstaged edits stay out of the checks.
+
+Install the development requirements above. The hook runs Ruff formatting
+and lint checks and pytest. It uses `.venv` if present, or the Python
+environment on your PATH.
