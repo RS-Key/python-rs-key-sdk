@@ -29,3 +29,11 @@ jobs:
           python -m mypy src
           python -m pytest -q
           python -m build --no-isolation
+      - name: Import the installed wheel without optional dependencies
+        run: |
+          work=$(mktemp -d)
+          python -m venv "$work/venv"
+          export PATH="$work/venv/bin:$PATH"
+          python -I -m pip install --no-index dist/*.whl
+          cd "$work"
+          python -I -c 'from rs_key import Device, Emulator, Library, async_api; assert type(async_api.Device("key").impl) is Device'
